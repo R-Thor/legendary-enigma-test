@@ -1,0 +1,25 @@
+# Gradle files
+.gradle/
+build/
+
+# Stop tracking local environment-specific settings
+.gradle-home/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# IDE specific files
+.idea/
+*.iml
+*.iws
+.project
+.settings/
+.classpath
+bin/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
