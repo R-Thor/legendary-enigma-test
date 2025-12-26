@@ -1,10 +1,14 @@
-# Base image (Java 21 example — adjust as needed)
-FROM mcr.microsoft.com/devcontainers/java:1-21
+FROM ghcr.io/graalvm/native-image-community:25-ol9
 
-# Install Gradle 10
-RUN apt update \
-    && apt install -y wget unzip \
-    && wget https://services.gradle.org/distributions/gradle-9.2.1-bin.zip -O /tmp/gradle.zip \
-    && unzip /tmp/gradle.zip -d /opt/gradle \
-    && ln -s /opt/gradle/gradle-9.2.1/bin/gradle /usr/local/bin/gradle \
-    && rm /tmp/gradle.zip
+# Install basic utilities only
+RUN microdnf install -y findutils grep sed curl unzip && microdnf clean all
+
+# Install Gradle 9.2.1
+ENV GRADLE_VERSION=9.2.1
+RUN curl -L "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -o gradle.zip \
+    && unzip gradle.zip -d /opt/gradle \
+    && rm gradle.zip
+
+ENV PATH="/opt/gradle/gradle-${GRADLE_VERSION}/bin:${PATH}"
+
+WORKDIR /workspaces
